@@ -26,6 +26,26 @@ void crypto_key_generate(param_t * param, int idx) {
     param_get_data(&crypto_key3, _crypto_beforenm[2], sizeof(_crypto_beforenm[2]));
 }
 
+bool crypto_key_isvalid(int key_idx) {
+    if (key_idx < 1 || key_idx > CRYPTO_NUM_KEYS) {
+        return false;
+    }
+
+    bool key_is_zero = true;
+    for (int j = 0; j < crypto_secretbox_KEYBYTES; j++) {
+        if (_crypto_beforenm[key_idx-1][j] != 0) {
+                key_is_zero = false;
+                break;
+            }
+        }
+
+        if (key_is_zero) {
+            return false;
+        }
+    }
+
+    return true;
+}
 /*
 There is a 32-octet padding requirement on the plaintext buffer that you pass to crypto_box.
 Internally, the NaCl implementation uses this space to avoid having to allocate memory or

@@ -14,6 +14,14 @@ void tx_encrypt_cb(param_t * param, int idx) {
     if(param_get_uint8(param) > CRYPTO_NUM_KEYS) {
         param_set_uint8(param, 0);
     }
+
+    if (param_get_uint8(param) == 0) {
+        return;
+    }
+
+    if (!crypto_key_isvalid(param_get_uint8(param))) {
+        param_set_uint8(param, 0);
+    }
 }
 
 PARAM_DEFINE_STATIC_VMEM(PARAMID_CRYPTO_KEY1,              crypto_key1,             PARAM_TYPE_DATA,   32, sizeof(uint8_t),  PM_HWREG | PM_CRYPT, crypto_key_generate, NULL, crypto, 0x40, "Encryption key 1");
