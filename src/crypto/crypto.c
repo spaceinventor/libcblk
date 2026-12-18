@@ -19,7 +19,7 @@
 
 uint8_t _crypto_beforenm[CRYPTO_NUM_KEYS][crypto_secretbox_KEYBYTES];
 
-void crypto_key_generate(param_t * param, int idx) {
+void crypto_key_generate(const param_t * param, int idx) {
 
     param_get_data(&crypto_key1, _crypto_beforenm[0], sizeof(_crypto_beforenm[0]));
     param_get_data(&crypto_key2, _crypto_beforenm[1], sizeof(_crypto_beforenm[1]));
@@ -59,6 +59,10 @@ network, don't forget to remove them!
 */
 uint8_t decrypt_out[CSP_PACKET_PADDING_BYTES+CSP_BUFFER_SIZE+crypto_secretbox_ZEROBYTES];
 int16_t crypto_decrypt(uint8_t * msg_out, uint8_t * decrypt_in, uint16_t ciphertext_len, uint8_t crypto_key) {
+
+    if (ciphertext_len < NONCE_SIZE + crypto_secretbox_ZEROBYTES) {
+        return -2;
+    }
 
     ciphertext_len = ciphertext_len - NONCE_SIZE;
 
